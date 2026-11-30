@@ -135,14 +135,46 @@ Based on our Week 9 codebase, please adhere to the following conventions for all
 - **Code Formatting:** Format your code to make it readable. Consistently indent your code, use proper spacing around operators, and add blank lines to separate logical blocks. Clean formatting is a required professional habit.
 - **Inline Comments:** Use `//` for brief explanations of complex logic, step-by-step descriptions, or clarifications on specific method choices.
 
-## 8. Debugging and DevTools
+## 8. Form Validation
+
+- **Dedicated Validation Function:** Encapsulate validation logic inside a specific helper function (e.g., `validateForm(formData)`) that returns a boolean indicating overall success or failure[cite: 26].
+- **Validation State Pattern:** Start with a state variable `let isValid = true;`. Check each business rule independently. If a rule fails, update the `.textContent` of the corresponding error DOM element and set `isValid = false`. Return `isValid` at the very end[cite: 26].
+  ```javascript
+  const validateForm = (formData) => {
+      let isValid = true;
+      
+      if (formData.householdMembers < 1) {
+          householdMembersError.textContent = 'Household Members must be at least 1!';
+          isValid = false;
+      }
+      
+      return isValid;
+  };
+  ```
+- **Early Return on Submit:** Call your validation function inside your form submission handler *before* performing calculations or saving data. If the validation returns `false`, use an early `return;` to immediately stop the submission process[cite: 26].
+  ```javascript
+  const handleFormSubmit = function(event) {
+      event.preventDefault();
+      const formData = formHandler.getFormInputs();
+      
+      // Perform validation before proceeding
+      if (!validateForm(formData)) {
+          console.log("Form validation failed. Stopping submission.");
+          return; // Stop execution if validation fails
+      }
+      
+      // ... proceed with calculations and saving
+  };
+  ```
+
+## 9. Debugging and DevTools
 
 - **Test Your Execution:** Always make sure your code actually runs! Submit your forms, interact with your UI, and verify that the expected behaviors occur before submitting your work.
 - **Check the Console:** Keep your browser's Developer Tools open while you work. Watch the Console tab closely for any red error messages when your page loads or when a form is submitted.
 - **Step Through Your Code:** Using DevTools to set breakpoints and step through your code line-by-line is a critical skill for understanding execution flow and finding bugs.
 - **Technical Code Reviews:** Demonstrating how to use DevTools to step through your code will be a required part of your technical code reviews. Make sure you are practicing this regularly!
 
-## 9. Code Along & Git Workflow
+## 910. Code Along & Git Workflow
 
 - **Follow Demonstrations Exactly:** For code along work, students need to code along with the coding demonstrated. 
 - **Git Commit Workflow:** Follow the established Git workflow and use the exact commit messages given in the instructions. Code that does not follow this pattern will need to be redone to align with instructions before it is accepted.
